@@ -3,14 +3,17 @@
 //  TravelShedule
 //
 //  Created by Антон on 03.12.2026.
-
-
+//
 
 import SwiftUI
 
 struct CitySelectionView: View {
     @State private var searchText = ""
     @State private var viewModel = CitySelectionViewModel()
+    @Binding var isSelectingFrom: Bool
+    @Binding var fromCity: String
+    @Binding var toCity: String
+    @Binding var path: NavigationPath
 
     var body: some View {
         VStack(spacing: 16) {
@@ -20,15 +23,23 @@ struct CitySelectionView: View {
             )
 
             List(viewModel.cities, id: \.self) { city in
-                CitySelectionCell(city: city)
-                    .listRowSeparator(.hidden)
-                    .listRowInsets(EdgeInsets(
-                            top: 0,
-                            leading: 16,
-                            bottom: 0,
-                            trailing: 16
-                        )
-                    )
+                Button {
+                    if isSelectingFrom {
+                        fromCity = city
+                    } else {
+                        toCity = city
+                    }
+                    path.append(Route.stationSelection(city: city))
+                } label: {
+                    CitySelectionCell(city: city)
+                }
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(
+                    top: 0,
+                    leading: 16,
+                    bottom: 0,
+                    trailing: 16
+                ))
             }
             .listStyle(.plain)
         }
@@ -39,6 +50,11 @@ struct CitySelectionView: View {
 
 #Preview {
     NavigationStack {
-        CitySelectionView()
+        CitySelectionView(
+            isSelectingFrom: .constant(true),
+            fromCity: .constant(""),
+            toCity: .constant(""),
+            path: .constant(NavigationPath())
+        )
     }
 }
