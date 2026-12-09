@@ -10,4 +10,6 @@ import Foundation
 enum Route: Hashable {
     case citySelection
     case stationSelection(city: String)
+    case listOfCarriers
+    case filters
 }

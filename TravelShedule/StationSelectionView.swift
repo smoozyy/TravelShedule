@@ -16,6 +16,20 @@ struct StationSelectionView: View {
     @Binding var fromStation: String
     @Binding var toStation: String
     @Binding var path: NavigationPath
+    
+    private var trimmedQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    
+    private var filteredStations: [String] {
+        guard !trimmedQuery.isEmpty else {
+            return viewModel.stations
+        }
+        return viewModel.stations.filter {
+            $0.localizedCaseInsensitiveContains(trimmedQuery)
+        }
+    }
+
 
     var body: some View {
         VStack(spacing: 16) {
@@ -23,31 +37,39 @@ struct StationSelectionView: View {
                 searchText: $searchText,
                 placeholder: "Введите запрос"
             )
-
-            List(viewModel.stations, id: \.self) { station in
-                Button {
-                    if isSelectingFrom {
-                        fromStation = station
-                    } else {
-                        toStation = station
+            if filteredStations.isEmpty {
+                Spacer()
+                Text("Станция не найдена")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(.blackDay)
+                Spacer()
+            } else {
+                List(viewModel.stations, id: \.self) { station in
+                    Button {
+                        if isSelectingFrom {
+                            fromStation = station
+                        } else {
+                            toStation = station
+                        }
+                        path = NavigationPath()
+                    } label: {
+                        StationSelectionCell(station: station)
                     }
-                    path = NavigationPath()
-                } label: {
-                    StationSelectionCell(station: station)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(
+                        top: 0,
+                        leading: 16,
+                        bottom: 0,
+                        trailing: 16
+                    ))
                 }
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(
-                    top: 0,
-                    leading: 16,
-                    bottom: 0,
-                    trailing: 16
-                ))
+                .listStyle(.plain)
             }
-            .listStyle(.plain)
         }
         .navigationTitle("Выбор станции")
         .navigationBarTitleDisplayMode(.inline)
     }
+        
 }
 
 #Preview {

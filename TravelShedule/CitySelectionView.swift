@@ -15,6 +15,19 @@ struct CitySelectionView: View {
     @Binding var toCity: String
     @Binding var path: NavigationPath
 
+    private var trimmedQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var filteredCities: [String] {
+        guard !trimmedQuery.isEmpty else {
+            return viewModel.cities
+        }
+        return viewModel.cities.filter {
+            $0.localizedCaseInsensitiveContains(trimmedQuery)
+        }
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             SearchBar(
@@ -22,26 +35,34 @@ struct CitySelectionView: View {
                 placeholder: "Введите запрос"
             )
 
-            List(viewModel.cities, id: \.self) { city in
-                Button {
-                    if isSelectingFrom {
-                        fromCity = city
-                    } else {
-                        toCity = city
+            if filteredCities.isEmpty {
+                Spacer()
+                Text("Город не найден")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(.blackDay)
+                Spacer()
+            } else {
+                List(filteredCities, id: \.self) { city in
+                    Button {
+                        if isSelectingFrom {
+                            fromCity = city
+                        } else {
+                            toCity = city
+                        }
+                        path.append(Route.stationSelection(city: city))
+                    } label: {
+                        CitySelectionCell(city: city)
                     }
-                    path.append(Route.stationSelection(city: city))
-                } label: {
-                    CitySelectionCell(city: city)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(
+                        top: 0,
+                        leading: 16,
+                        bottom: 0,
+                        trailing: 16
+                    ))
                 }
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(
-                    top: 0,
-                    leading: 16,
-                    bottom: 0,
-                    trailing: 16
-                ))
+                .listStyle(.plain)
             }
-            .listStyle(.plain)
         }
         .navigationTitle("Выбор города")
         .navigationBarTitleDisplayMode(.inline)
