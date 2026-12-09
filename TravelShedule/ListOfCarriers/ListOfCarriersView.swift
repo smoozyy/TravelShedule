@@ -17,9 +17,8 @@ struct ListOfCarriersView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Color.white
+            Color.whiteDay
                 .ignoresSafeArea()
-
             if viewModel.routes.isEmpty {
                 VStack(alignment: .leading) {
                     Text("\(fromTitle) → \(toTitle)")

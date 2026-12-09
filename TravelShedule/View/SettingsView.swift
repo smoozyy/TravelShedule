@@ -21,7 +21,7 @@ struct SettingsView: View {
                         .foregroundStyle(.blackDay)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.white.ignoresSafeArea())
+                .background(Color.whiteDay.ignoresSafeArea())
             }
         }
     }

@@ -61,7 +61,7 @@ struct RouteCardView: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(.lightGray)
+                .fill(.lightGrayForCard)
         )
     }
 }
