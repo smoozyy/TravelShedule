@@ -19,7 +19,7 @@
 		3AC0D08C30CA601E0015A4D5 /* Exceptions for "TravelShedule" folder in "TravelShedule" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Resources/Info.plist,
+				Info.plist,
 			);
 			target = 3A99B7B230B168C300E14A73 /* TravelShedule */;
 		};

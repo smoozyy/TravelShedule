@@ -36,6 +36,8 @@ struct ErrorView: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(type.imageResource)
+                .resizable()
+                .scaledToFit()
                 .frame(width: 223, height: 223)
 
             Text(type.title)
@@ -43,9 +45,31 @@ struct ErrorView: View {
                 .foregroundStyle(.blackDay)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.white.ignoresSafeArea())
+        .background(Color.whiteDay.ignoresSafeArea())
     }
 }
+
+//MARK: - ViewModifier
+struct ErrorOverlayModifier: ViewModifier {
+    let error: ErrorType?
+
+    func body(content: Content) -> some View {
+        ZStack {
+            content
+
+            if let error {
+                ErrorView(type: error)
+            }
+        }
+    }
+}
+
+extension View {
+    func errorOverlay(_ error: ErrorType?) -> some View {
+        modifier(ErrorOverlayModifier(error: error))
+    }
+}
+
 
 #Preview("Ошибка сервера") {
     ErrorView(type: .serverError)
