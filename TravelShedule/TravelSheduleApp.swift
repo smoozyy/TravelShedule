@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct TravelSheduleApp: App {
+    @AppStorage("isDarkTheme") private var isDarkTheme = false
+
     var body: some Scene {
         WindowGroup {
-            TabBarView()
+            TabBarView()                
         }
     }
+
 }
