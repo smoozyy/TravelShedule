@@ -10,6 +10,8 @@ import OpenAPIURLSession
 
 struct ScheduleView: View {
     // MARK: - Properties
+    @AppStorage("isDarkTheme") private var isDarkTheme = false
+
     @State private var fromCity = ""
     @State private var fromStation = ""
     @State private var toCity = ""
@@ -166,6 +168,7 @@ struct ScheduleView: View {
                     }
                 )
             }
+            .preferredColorScheme(isDarkTheme ? .dark : .light)
         }
     }
 }
